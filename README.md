@@ -2,7 +2,7 @@
 
 **Elektrik-Elektronik Mühendisliği Öğrencisi | Gömülü Sistemler**
 
-Bursa Uludağ Üniversitesi Elektrik-Elektronik Mühendisliği 2. sınıf öğrencisiyim. STM32 (ARM Cortex-M) ekosisteminde C diliyle, çevre birimlerinin çalışma prensiplerini yazmaç düzeyinde anlayarak gömülü yazılım geliştiriyorum. Savunma sanayii ve otomotiv sektörlerinde gömülü sistemler üzerine çalışmayı hedefliyorum.
+Bursa Uludağ Üniversitesi Elektrik-Elektronik Mühendisliği 2. sınıf öğrencisiyim. STM32 (ARM Cortex-M) ekosisteminde C diliyle çalışıyor, çevre birimlerinin çalışma prensiplerini öğrenmeye ve küçük projelerle pekiştirmeye çalışıyorum. Savunma sanayii ve otomotiv alanlarında gömülü sistemler üzerine çalışmak istiyorum.
 
 ---
 
@@ -14,7 +14,7 @@ Bursa Uludağ Üniversitesi Elektrik-Elektronik Mühendisliği 2. sınıf öğre
 ![STM32CubeIDE](https://img.shields.io/badge/STM32CubeIDE-03234B?style=flat-square\&logo=stmicroelectronics\&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square\&logo=github\&logoColor=white)
 
-Gömülü C, pointer aritmetiği, bit düzeyinde işlemler ve bellek haritalama.
+Gömülü C: pointer, bit işlemleri ve bellek haritası temelleri.
 
 ### Mikrodenetleyiciler
 
@@ -22,46 +22,42 @@ Gömülü C, pointer aritmetiği, bit düzeyinde işlemler ve bellek haritalama.
 ![ESP32](https://img.shields.io/badge/ESP32-E7352C?style=flat-square\&logo=espressif\&logoColor=white)
 ![Arduino](https://img.shields.io/badge/Arduino-00878F?style=flat-square\&logo=arduino\&logoColor=white)
 
-| Aile     | Modeller       |
-| -------- | -------------- |
-| STM32 F0 | STM32F072RB    |
-| STM32 F1 | STM32F103C8T6  |
-| STM32 F4 | STM32F446RE    |
-| Diğer    | ESP32, Arduino |
+| Aile     | Kartlar / Modeller |
+| -------- | ------------------ |
+| STM32 F0 | STM32F072RB        |
+| STM32 F1 | STM32F103C8T6      |
+| STM32 F4 | STM32F446RE        |
+| Diğer    | ESP32, Arduino     |
 
-### Yazılım Katmanları
-
-| Katman       | Kapsam                                                                                        |
-| ------------ | --------------------------------------------------------------------------------------------- |
-| **HAL**      | Kesme tabanlı UART, ADC, Timer/PWM, CAN ve güç modları                                        |
-| **LL**       | Sistem saati yapılandırması (HSI48 ile 48 MHz), çevre birimi başlatma                         |
-| **Register** | Doğrudan yazmaç erişimi (ör. `GPIOA->BSRR`), bit operasyonlarıyla deterministik GPIO kontrolü |
 
 ### Haberleşme Protokolleri
 
-| Protokol         | Kapsam                                                                     |
-| ---------------- | -------------------------------------------------------------------------- |
-| **UART / USART** | Master-Slave mimarisi, bloklamayan RX, hata bayrağı yönetimi (ORE, NE, FE) |
-| **CAN-BUS**      | 11-bit ID, donanımsal maske filtresi, TJA1051 fiziksel katmanı             |
-| **I2C / SPI**    | Teorik bilgi                                                               |
+| Protokol         | Deneyim                                                                      |
+| ---------------- | ---------------------------------------------------------------------------- |
+| **UART / USART** | Master-Slave uygulamaları, kesme tabanlı RX, hata bayrakları (ORE, NE, FE)   |
+| **CAN-BUS**      | 11-bit ID, donanımsal maske filtresi, TJA1051 fiziksel katmanı               |
+| **SPI**          | BNO085 IMU sürücü projesinde uygulama                                        |
+| **I2C**          | Teorik bilgi                                                                 |
 
 ---
 
-## Seçili Gömülü Sistem Çalışmaları
+## Seçili Çalışmalar
 
 **CAN-BUS Röle Kontrol Düğümü** — `STM32F103C8T6`
 
-CAN üzerinden gelen tek bir mesajla dört yükü yöneten bir slave düğüm geliştirdim. Projede donanımsal maske filtresi, eksik veri durumunda mevcut durumu koruyan fail-safe veri ayrıştırma mekanizması ve Sleep modundan CAN kesmesiyle uyanma özelliklerini uyguladım.
+CAN üzerinden gelen bir mesajla dört yükü kontrol eden bir slave düğüm geliştirdim. Projede donanımsal maske filtresi, eksik veri durumunda mevcut durumu koruyan veri ayrıştırma mantığı ve Sleep modundan CAN kesmesiyle uyanma uyguladım.
 
 **Master-Slave Servo Kontrolü ve Telemetri** — `STM32F446RE` + `STM32F072RB`
 
-Analog veriyi 12-bit ADC ile okuyarak UART üzerinden ikinci mikrodenetleyiciye aktaran ve alıcı tarafta 50 Hz donanımsal PWM ile servo motoru kontrol eden gerçek zamanlı bir sistem geliştirdim. Kesme tabanlı veri alımı ve hata callback'leri kullanarak sistemin kararlı çalışmasını hedefledim.
+Analog veriyi 12-bit ADC ile okuyup UART üzerinden ikinci mikrodenetleyiciye aktaran, alıcı tarafta 50 Hz donanımsal PWM ile servo süren bir sistem geliştirdim. Kesme tabanlı veri alımı ve hata callback'leri kullandım.
 
-**LL ve Register Düzeyinde Programlama** — `STM32F072RB`
+**BNO085 IMU Sürücüsü** — `STM32F446RE`
 
-HAL kullanmadan LL sürücüleri ve doğrudan yazmaç erişimiyle sistem saati ve GPIO yapılandırması gerçekleştirdim.
+BNO085 sensörünü SPI ve CEVA SH-2 kütüphanesiyle okuyan bir test projesi üzerinde çalışıyorum. Şu an masa üstünde temel okuma aşamasında; iletim katmanı ve ROS 2 tarafı henüz yapılmadı.
 
-Araç elektroniği tarafında OTAGG bünyesinde TEKNOFEST Robotaksi aracının kablaj ekibine liderlik ediyor ve araç içi CAN-BUS tesisatının entegrasyon çalışmalarında görev alıyorum. Ekibimiz, ülke genelindeki 650'nin üzerinde takım arasından finale kaldı.
+**TEKNOFEST Robotaksi — OTAGG**
+
+Takımın Gömülü Sistemler ekibinde yer alıyorum. Takımımız yarışmada finale kalmıştır.
 
 ---
 
