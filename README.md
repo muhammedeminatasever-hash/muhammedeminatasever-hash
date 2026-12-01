@@ -53,7 +53,7 @@ Analog veriyi 12-bit ADC ile okuyup UART üzerinden ikinci mikrodenetleyiciye ak
 
 **BNO085 IMU Sürücüsü** — `STM32F446RE`
 
-BNO085 sensörünü SPI ve CEVA SH-2 kütüphanesiyle okuyan bir test projesi üzerinde çalışıyorum. Şu an masa üstünde temel okuma aşamasında; iletim katmanı ve ROS 2 tarafı henüz yapılmadı.
+BNO085 IMU sensörünü SPI2 üzerinden CEVA SH-2 kütüphanesiyle okuyan bir sürücü yazdım. İvme, jiroskop ve yönelim verisini 100 Hz'de senkron toplayıp STM32CubeIDE Live Expressions üzerinden doğruladım. Kapsam sensör okuma katmanıyla sınırlıdır.
 
 **TEKNOFEST Robotaksi — OTAGG**
 
