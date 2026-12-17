@@ -57,7 +57,8 @@ BNO085 IMU sensörünü SPI2 (Mode 3) üzerinden CEVA SH-2 kütüphanesiyle okuy
 
 **TEKNOFEST Robotaksi — OTAGG**
 
-Bursa Uludağ Üniversitesi Otonom Sistemler Topluluğu'nda (OTAGG) Kablaj Departman Lideri olarak görev alıyordum. Takımımız `OTAGG-01` aracıyla TEKNOFEST 2026 Robotaksi yarışmasında finale kalmıştır
+Bursa Uludağ Üniversitesi Otonom Sistemler Topluluğu'nda (OTAGG) Kablaj Departman Lideri olarak görev alıyordum. Takımımız `OTAGG-01` aracıyla TEKNOFEST 2026 Robotaksi yarışmasında finale kalmıştır.   
+
 ---
 
 ## Eğitim ve Sertifikalar
