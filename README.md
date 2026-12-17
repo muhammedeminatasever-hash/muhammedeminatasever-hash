@@ -14,7 +14,7 @@ Bursa Uludağ Üniversitesi Elektrik-Elektronik Mühendisliği 2. sınıf öğre
 ![STM32CubeIDE](https://img.shields.io/badge/STM32CubeIDE-03234B?style=flat-square&logo=stmicroelectronics&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 
-Gömülü C (`pointer`, `volatile`, bit işlemleri) · Donanım & Ölçüm: Dijital Multimetre, Logic Analyzer, THT prototipleme.
+Gömülü C (`pointer`, `volatile`, bit işlemleri) · Donanım & Ölçüm: Multimetre, Logic Analyzer, THT prototipleme.
 
 ### Mikrodenetleyiciler
 
@@ -31,9 +31,9 @@ Gömülü C (`pointer`, `volatile`, bit işlemleri) · Donanım & Ölçüm: Diji
 | Protokol | Deneyim |
 | :--- | :--- |
 | **UART / USART** | Master-Slave uygulamaları, kesme tabanlı RX, DMA + IDLE Line algılama, hata bayrakları (`ORE`, `NE`, `FE`, `PE`) |
-| **CAN-BUS** | 250 kbps, 11-bit ID, donanımsal maske filtresi, TJA1051 fiziksel katmanı |
+| **CAN-BUS** | 11-bit ID, donanımsal maske filtresi, TJA1051 fiziksel katmanı |
 | **SPI** | Mode 3, BNO085 IMU sürücü entegrasyonu (CEVA SH-2) |
-| **I2C** | Teorik bilgi |
+| **I2C** | MPU6050 IMU veri okuma |
 
 ---
 
@@ -53,12 +53,11 @@ Analog veriyi 12-bit ADC ile okuyup UART üzerinden ikinci mikrodenetleyiciye ak
 
 **[BNO085 IMU Sürücüsü](https://github.com/muhammedeminatasever-hash/stm32_bno085)** — `STM32F446RE`
 
-BNO085 IMU sensörünü SPI2 (Mode 3) üzerinden CEVA SH-2 kütüphanesiyle okuyan bir sürücü yazdım. İvme, jiroskop ve 6-DoF yönelim verisini 100 Hz'de senkron toplayıp STM32CubeIDE Live Expressions üzerinden doğruladım. Kapsam sensör okuma katmanıyla sınırlıdır.
+BNO085 IMU sensörünü SPI2 (Mode 3) üzerinden CEVA SH-2 kütüphanesiyle okuyan bir sürücü yazdım. İvme, jiroskop ve 6-DoF yönelim verisini 100 Hz'de senkron toplayıp STM32CubeIDE Live Expressions üzerinden doğruladım.
 
 **TEKNOFEST Robotaksi — OTAGG**
 
-Bursa Uludağ Üniversitesi Otonom Sistemler Topluluğu'nda (OTAGG) Gömülü Sistemler Ekip Sorumlusu olarak görev alıyorum. Takımımız `OTAGG-01` aracıyla TEKNOFEST 2026 Robotaksi yarışmasında finale kalmıştır.
-
+Bursa Uludağ Üniversitesi Otonom Sistemler Topluluğu'nda (OTAGG) Kablaj Departman Lideri olarak görev alıyordum. Takımımız `OTAGG-01` aracıyla TEKNOFEST 2026 Robotaksi yarışmasında finale kalmıştır
 ---
 
 ## Eğitim ve Sertifikalar
